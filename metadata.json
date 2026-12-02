@@ -1,0 +1,6 @@
+{
+  "name": "BeoPlast Valjevo — PVC i AL Sistemi",
+  "description": "Izrada i profesionalna ugradnja višekomornih PVC i aluminijumskih prozora, ulaznih vrata, kliznih sistema, staklenih fasada, roletni i komarnika u Valjevu i okolini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
