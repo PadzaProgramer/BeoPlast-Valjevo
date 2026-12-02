@@ -87,6 +87,21 @@ export function QuoteFormSection({
     });
   };
 
+  // Static hosting has no backend, so the upit is handed off to Viber/WhatsApp or email.
+  const quoteMessage = submitted
+    ? [
+        'Upit za ponudu sa sajta',
+        `Ime: ${submitted.name}`,
+        `Telefon: ${submitted.phone}`,
+        `Lokacija: ${submitted.location}`,
+        submitted.categories.length > 0 ? `Sistemi: ${submitted.categories.join(', ')}` : '',
+        submitted.details ? `Opis: ${submitted.details}` : '',
+        submitted.fileName ? `Prilog (poslati u poruci): ${submitted.fileName}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : '';
+
   const handleNewRequest = () => {
     setSubmitted(null);
     setName('');
@@ -201,11 +216,11 @@ export function QuoteFormSection({
                 </div>
 
                 <h3 className="mt-5 text-2xl font-bold text-[#0D1117] tracking-tight">
-                  Zahtev je uspešno poslat
+                  Upit je spreman za slanje
                 </h3>
                 <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
                   Hvala, <span className="font-semibold text-[#0D1117]">{submitted.name}</span>.
-                  Naš tim će vas kontaktirati na broj{' '}
+                  Proverite podatke i pošaljite upit jednim klikom — javljamo se na broj{' '}
                   <span className="font-semibold text-[#0D1117] tabular-nums">
                     {submitted.phone}
                   </span>{' '}
@@ -236,12 +251,39 @@ export function QuoteFormSection({
                   )}
                 </div>
 
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={`https://wa.me/${CONTACT_INFO.phoneDigits}?text=${encodeURIComponent(quoteMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                  >
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                    Pošalji preko WhatsApp-a
+                  </a>
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
+                      'Upit za ponudu sa sajta'
+                    )}&body=${encodeURIComponent(quoteMessage)}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0D1117] bg-white hover:bg-slate-50 border border-slate-300 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                  >
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                    Pošalji imejlom
+                  </a>
+                </div>
+
+                {submitted.fileName && (
+                  <p className="mt-3 text-xs text-slate-500">
+                    Fotografiju priložite direktno u poruci koja se otvori.
+                  </p>
+                )}
+
                 <button
                   type="button"
                   onClick={handleNewRequest}
-                  className="mt-6 px-5 py-2.5 text-sm font-semibold text-[#0D1117] bg-white hover:bg-slate-50 border border-slate-300 rounded-md transition-colors cursor-pointer"
+                  className="mt-5 text-sm font-semibold text-slate-600 hover:text-[#0D1117] underline underline-offset-4 cursor-pointer"
                 >
-                  Pošalji novi upit
+                  Izmeni ili pošalji novi upit
                 </button>
               </div>
             ) : (
